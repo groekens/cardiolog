@@ -1,0 +1,23 @@
+rules_version = '2';
+
+// CardioLog : chaque mesure porte l'uid de son auteur, et seul lui peut la lire,
+// la modifier ou la supprimer. Les comptes sont créés à la main dans la console
+// (l'inscription publique est désactivée dans Firebase Authentication).
+// Publication : firebase deploy --only firestore:rules --project cardiolog-app
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthor(data) {
+      return request.auth != null && data.uid == request.auth.uid;
+    }
+
+    match /readings/{docId} {
+      allow read, delete: if isAuthor(resource.data);
+      allow create: if isAuthor(request.resource.data);
+      allow update: if isAuthor(resource.data) && isAuthor(request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
