@@ -3,7 +3,7 @@
    Service Worker : cache offline + rappels quotidiens
    ══════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'cardiolog-v2';
+const CACHE_NAME = 'cardiolog-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,10 @@ const ASSETS = [
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;500;600;700;800&display=swap',
+  './fonts/fonts.css',
+  './fonts/nunito-normal-latin-1.woff2',
+  './fonts/playfair-display-normal-latin-5.woff2',
+  './fonts/playfair-display-italic-latin-3.woff2',
   'https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js',
   'https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js',
   'https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js',

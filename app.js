@@ -1054,7 +1054,7 @@ function generateReport() {
 <meta charset="UTF-8">
 <title>Rapport CardioLog — ${dateStr}</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600&display=swap');
+  @import url('${new URL('fonts/fonts.css', location.href).href}');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Nunito', sans-serif; color: #1E1E1E; background: white; padding: 32px 40px; }
   header { border-bottom: 2px solid #1A3A5C; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
